@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Picadas Pergamino | Delivery y take away</title>
+  <meta name="description" content="Picadas para compartir en Pergamino. Salames, quesos y aceitunas. Delivery y take away.">
+  <!-- Demo no oficial: evitar que los buscadores la indexen -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0a0a">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+
+  <!-- Tipografías: Bricolage Grotesque (títulos, versión angosta como el logo) + Figtree (texto).
+       Necesitan internet; sin conexión se usan las fuentes del sistema. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Figtree:wght@400;500;600;700&display=swap">
+
+  <script>
+    // Marca que hay JS (para las animaciones de entrada) y define el respaldo de fotos.
+    document.documentElement.classList.add('js');
+    // Cadena de respaldo de fotos: archivo local -> internet (data-cdn) -> mosaico con el nombre / foto alternativa.
+    function photoFallback(img) {
+      var cdn = img.getAttribute('data-cdn');
+      if (cdn && !img.getAttribute('data-tried')) { img.setAttribute('data-tried', '1'); img.src = cdn; return; }
+      img.onerror = null;
+      if (!img.getAttribute('data-fallback')) { img.style.visibility = 'hidden'; return; }
+      var f = img.getAttribute('data-fallback');
+      if (f === 'tile') {
+        var box = img.closest('.product-media');
+        if (box) box.classList.add('placeholder');
+        img.remove();
+      } else if (f === 'remove') {
+        var li = img.closest('li'); if (li) li.remove();
+      } else if (f) { img.src = f; }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="intro" aria-hidden="true"><img src="assets/logo.png" alt="" width="260" height="260"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="Picadas Pergamino, ir al inicio">
+        <img src="assets/logo.png" alt="" width="52" height="52">
+        <span class="brand-name"><span class="brand-bar">PICADAS</span> PERGAMINO</span>
+      </a>
+      <nav class="top-nav" aria-label="Principal">
+        <a href="#productos">Picadas</a><a href="#que-lleva">Qué lleva</a><a href="#calculadora">Calculadora</a><a href="#envios">Envíos</a><a href="#preguntas">Preguntas</a>
+      </nav>
+      <a class="btn btn-small btn-green" href="#contacto" data-wa="Hola Picadas Pergamino, quiero hacer un pedido." aria-label="Pedir por WhatsApp (se abre en otra pestaña)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Pedir</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" data-tab="inicio" aria-labelledby="hero-titulo">
+      <div class="hero-bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+      <div class="paws" aria-hidden="true"></div>
+      <div class="hero-media" id="hero-media">
+        <img class="hero-photo" src="assets/fotos/hero.jpg" data-cdn="https://images.unsplash.com/photo-1784294460349-591c4cd81400?auto=format&fit=crop&w=1400&q=75" onerror="photoFallback(this)" alt="Tabla de picada con salames, quesos, frutas y aceitunas" width="1400" height="930" fetchpriority="high">
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <h1 id="hero-titulo" class="hero-title" data-split>Picadas para compartir</h1>
+        <p class="hero-lead">Salames, quesos, aceitunas y pan para acompañar. Delivery y take away en Pergamino. Calculá cuánto necesitás y pedí por WhatsApp.</p>
+        <div class="hero-actions">
+          <a class="btn btn-green" href="#contacto" data-wa="Hola Picadas Pergamino, quiero hacer un pedido."><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Pedir por WhatsApp</a>
+          <a class="btn btn-glass" href="#productos">Ver picadas</a>
+        </div>
+      </div>
+      <a class="hero-card" href="#calculadora">
+        <img src="assets/logo.png" alt="" width="52" height="52">
+        <span><strong>Calculadora de picada</strong><small>Cuánto pedir, en 30 segundos</small></span>
+        <i class="pulse" aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <div class="marquee" aria-label="Lo que ofrecen">
+      <ul class="marquee-track"><li>Salames y fiambres</li><li>Quesos</li><li>Aceitunas</li><li>Delivery</li><li>Take away</li><li>Pedidos por WhatsApp</li><li aria-hidden="true">Salames y fiambres</li><li aria-hidden="true">Quesos</li><li aria-hidden="true">Aceitunas</li><li aria-hidden="true">Delivery</li><li aria-hidden="true">Take away</li><li aria-hidden="true">Pedidos por WhatsApp</li></ul>
+      <ul class="marquee-track reverse outline" aria-hidden="true"><li>Pedidos por WhatsApp</li><li>Take away</li><li>Delivery</li><li>Aceitunas</li><li>Quesos</li><li>Salames y fiambres</li><li>Pedidos por WhatsApp</li><li>Take away</li><li>Delivery</li><li>Aceitunas</li><li>Quesos</li><li>Salames y fiambres</li></ul>
+    </div>
+
+    <section class="section" id="productos" data-tab="productos" aria-labelledby="productos-titulo">
+      <div class="wrap">
+        <h2 id="productos-titulo" class="section-title" data-reveal>Las picadas</h2>
+        <p class="section-lead" data-reveal style="--d:.08s">Tablas para 3, 4, 6 y hasta 10 personas. Edición Fiestas para el 24 y el 31 de diciembre. Las fotos son ilustrativas y los precios se confirman por WhatsApp.</p>
+        <div class="filters" role="group" aria-label="Filtrar por categoría" data-reveal style="--d:.14s">
+          <button type="button" class="chip" data-filter="todos" aria-pressed="true">Todas</button>
+          <button type="button" class="chip" data-filter="tablas" aria-pressed="false">Tablas</button>
+          <button type="button" class="chip" data-filter="chicas" aria-pressed="false">Chicas y dulces</button>
+          <button type="button" class="chip" data-filter="regalos" aria-pressed="false">Regalos</button>
+        </div>
+        <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
+        <ul class="product-grid" id="product-grid"></ul>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="galeria" data-tab="productos" aria-labelledby="galeria-titulo">
+      <div class="wrap">
+        <h2 id="galeria-titulo" class="section-title" data-reveal>Salames, quesos y más</h2>
+        <p class="section-lead" data-reveal style="--d:.08s">Fotos ilustrativas. Acá van las fotos reales de sus tablas.</p>
+      </div>
+      <ul class="gallery" id="gallery" tabindex="0" aria-label="Galería de fotos, deslizá hacia los costados"></ul>
+    </section>
+
+    <section class="section section-alt" id="que-lleva" data-tab="barf" aria-labelledby="barf-titulo">
+      <div class="wrap split">
+        <figure class="split-media" data-reveal>
+          <img data-parallax=".06" src="assets/fotos/antipasto.jpg" data-cdn="https://images.unsplash.com/photo-1614874044863-95c6cc6b6cf3?auto=format&fit=crop&w=1200&q=75" onerror="photoFallback(this)" alt="Fiambres, quesos y aceitunas sobre una tabla de madera" width="1200" height="800" loading="lazy">
+        </figure>
+        <div class="split-text">
+          <h2 id="barf-titulo" class="section-title" data-reveal>Qué lleva una picada</h2>
+          <p data-reveal style="--d:.08s">La Premium suma jamón crudo, jamón cocido y bondiola a los salames, la mortadela y los quesos. La Estándar lleva jamón cocido, salame, salame milán y mortadela. Las dos traen queso tybo, azul y cáscara colorada, aceitunas, tomates cherry y pan para acompañar.</p>
+          <div class="donut-box card" data-reveal style="--d:.2s">
+            <div class="donut" id="donut" role="img" aria-label="Gráfico de ejemplo con las proporciones de una tabla"></div>
+            <div class="donut-side">
+              <p class="donut-title">Una tabla, a modo de ejemplo</p>
+              <ul class="donut-legend" id="donut-legend"></ul>
+            </div>
+          </div>
+          <p class="note" data-reveal style="--d:.26s">Proporciones de ejemplo. El armado real lo define Picadas Pergamino según el pedido.</p>
+          <a class="btn btn-glass" href="#calculadora" data-reveal style="--d:.32s">Probar la calculadora</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="calculadora" data-tab="calc" aria-labelledby="calc-titulo">
+      <div class="wrap calc-layout">
+        <div class="calc-intro" data-reveal>
+          <h2 id="calc-titulo" class="section-title">Calculá cuánto pedir</h2>
+          <p class="section-lead">Elegí el tipo de picada, las personas y el apetito. Te mostramos una cantidad orientativa.</p>
+          <p class="note">Estimación de ejemplo. El comercio confirma tamaño y precio por WhatsApp.</p>
+        </div>
+        <div class="card calc-card" data-reveal style="--d:.1s">
+          <form id="calc-form" novalidate>
+            <fieldset class="field"><legend>1. Tipo de picada</legend>
+              <div class="segmented" role="radiogroup"><label><input type="radio" name="species" value="premium" checked><span>Premium</span></label><label><input type="radio" name="species" value="estandar"><span>Estándar</span></label></div>
+            </fieldset>
+            <div class="field"><label for="weight">2. Cantidad de personas</label>
+              <input class="input" id="weight" name="weight" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej: 8" aria-describedby="weight-error" required>
+              <p class="field-error" id="weight-error" role="alert" hidden></p></div>
+            <div class="field"><label for="age">3. Momento</label>
+              <select class="input" id="age" name="age"><option value="picoteo">Picoteo antes de comer</option><option value="principal">Como comida principal</option></select></div>
+            <fieldset class="field"><legend>4. Apetito</legend>
+              <div class="segmented segmented-3" role="radiogroup"><label><input type="radio" name="activity" value="low"><span>Liviano</span></label><label><input type="radio" name="activity" value="normal" checked><span>Normal</span></label><label><input type="radio" name="activity" value="high"><span>Abundante</span></label></div>
+            </fieldset>
+            <button class="btn btn-primary btn-block" type="submit">Calcular cantidad</button>
+          </form>
+          <div class="result" id="result" tabindex="-1" aria-live="polite" hidden>
+            <p class="result-label">Cantidad orientativa</p>
+            <p class="result-total"><span id="result-total">0</span> <small>g en total</small></p>
+            <p class="result-meals" id="result-meals"></p>
+            <div class="stack-bar" id="stack-bar" aria-hidden="true"></div>
+            <ul class="breakdown" id="breakdown"></ul>
+            <p class="disclaimer">Estimación de ejemplo. Los gramos finales y el precio los confirma Picadas Pergamino.</p>
+            <a class="btn btn-glass btn-block" id="result-wa" href="#contacto">Pedir por WhatsApp con estos datos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="envios" data-tab="pedir" aria-labelledby="envios-titulo">
+      <div class="wrap">
+        <h2 id="envios-titulo" class="section-title" data-reveal>Delivery y take away</h2>
+        <p class="section-lead" data-reveal style="--d:.08s">Pergamino. Las zonas, horarios y medios de pago se coordinan por WhatsApp.</p>
+        <ol class="steps">
+          <li class="card" data-reveal style="--d:.1s"><h3>Elegís</h3><p>Mirás las picadas y calculás cuánto necesitás.</p></li>
+          <li class="card" data-reveal style="--d:.22s"><h3>Escribís</h3><p>Te llega un mensaje ya preparado por WhatsApp.</p></li>
+          <li class="card" data-reveal style="--d:.34s"><h3>Recibís</h3><p>Delivery a domicilio o retiro en el local.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas" data-tab="pedir" aria-labelledby="faq-titulo">
+      <div class="wrap wrap-narrow">
+        <h2 id="faq-titulo" class="section-title" data-reveal>Preguntas frecuentes</h2>
+        <div class="faq" data-reveal style="--d:.14s">
+          <details><summary>¿Para cuántas personas son las picadas?</summary><p>Se arman para 3, 4, 6 y hasta 10 personas. Si necesitás otra cantidad, consultalo por WhatsApp.</p></details>
+          <details><summary>¿Qué diferencia hay entre Premium y Estándar?</summary><p>La Premium suma jamón crudo y bondiola. El resto, quesos, aceitunas, tomates cherry y pan, viene en las dos.</p></details>
+          <details><summary>¿Cómo pido para el 24 o el 31?</summary><p>Reservá con tiempo por WhatsApp o llamando al 2477-699604.</p></details>
+          <details><summary>¿Hacen delivery?</summary><p>Sí, hay delivery y take away en Pergamino. Las zonas y horarios se coordinan por WhatsApp.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contacto" data-tab="pedir" aria-labelledby="contacto-titulo">
+      <div class="paws" aria-hidden="true"></div>
+      <img class="contact-bg" data-parallax=".1" src="assets/fotos/mesa.jpg" data-cdn="https://images.unsplash.com/photo-1764236307312-6ead0505ad3a?auto=format&fit=crop&w=1600&q=70" onerror="photoFallback(this)" alt="" width="1400" height="930" loading="lazy">
+      <div class="contact-shade" aria-hidden="true"></div>
+      <div class="wrap contact-layout">
+        <div data-reveal>
+          <h2 id="contacto-titulo" class="section-title">Pedí por WhatsApp</h2>
+          <p class="section-lead">Tocá el botón y se abre un mensaje listo para enviar. También podés completar el formulario y lo armamos por vos.</p>
+          <a class="btn btn-primary btn-wa" href="#contacto" data-wa="Hola Picadas Pergamino, quiero hacer un pedido.">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+            Escribir por WhatsApp
+          </a>
+          <p class="note" id="wa-note"></p>
+        </div>
+        <form class="card contact-form" id="contact-form" novalidate data-reveal style="--d:.12s">
+          <h3>Consulta rápida</h3>
+          <div class="field"><label for="c-name">Tu nombre</label><input class="input" id="c-name" name="name" type="text" autocomplete="given-name" aria-describedby="c-name-error" required><p class="field-error" id="c-name-error" role="alert" hidden></p></div>
+          <div class="field"><label for="c-pet">Qué te interesa</label><select class="input" id="c-pet" name="pet"><option>Picada Premium</option><option>Picada Estándar</option><option>Picada Dulce</option><option>Picaditas</option><option>Regalitos</option><option>Edición Fiestas</option></select></div>
+          <div class="field"><label for="c-msg">Consulta</label><textarea class="input" id="c-msg" name="msg" rows="4" aria-describedby="c-msg-error" required></textarea><p class="field-error" id="c-msg-error" role="alert" hidden></p></div>
+          <button class="btn btn-primary btn-block" type="submit">Abrir en WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="" width="130" height="130" loading="lazy">
+        <div><p class="footer-wordmark"><span class="brand-bar">PICADAS</span> PERGAMINO</p><p class="footer-tag">Delivery y take away · Pergamino · 2477-699604</p></div>
+      </div>
+      <nav aria-label="Pie de página" class="footer-nav">
+        <a href="#productos">Picadas</a><a href="#que-lleva">Qué lleva</a><a href="#calculadora">Calculadora</a><a href="#envios">Envíos</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a>
+        <a href="https://www.instagram.com/picadaspergamino/" target="_blank" rel="noopener noreferrer">Instagram (se abre en otra pestaña)</a>
+      </nav>
+    </div>
+    <p class="wrap demo-notice">Propuesta de diseño no oficial para Picadas Pergamino. Datos tomados de su perfil público. Fotos ilustrativas de Unsplash.</p>
+  </footer>
+
+  <nav class="tabbar" aria-label="Secciones">
+    <span class="tab-pill" aria-hidden="true"></span>
+    <a href="#inicio" data-tab-link="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></a>
+    <a href="#productos" data-tab-link="productos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 10h.01M14 9h.01M11 14h.01M15 15h.01"/></svg><span>Picadas</span></a>
+    <a href="#que-lleva" data-tab-link="barf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Qué lleva</span></a>
+    <a href="#calculadora" data-tab-link="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Calcular</span></a>
+    <a href="#contacto" class="tab-wa" data-wa="Hola Picadas Pergamino, quiero hacer un pedido." aria-label="Pedir por WhatsApp (se abre en otra pestaña)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Pedir</span></a>
+  </nav>
+
+  <a class="fab" href="#contacto" data-wa="Hola Picadas Pergamino, quiero hacer un pedido." aria-label="Pedir por WhatsApp (se abre en otra pestaña)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Pedir por WhatsApp</span></a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
